@@ -1,0 +1,167 @@
+#+options: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
+#+options: author:t broken-links:nil c:nil creator:nil
+#+options: d:(not "LOGBOOK") date:t e:t email:nil expand-links:t f:t
+#+options: inline:t num:t p:nil pri:nil prop:nil stat:t tags:t
+#+options: tasks:t tex:t timestamp:t title:t toc:t todo:t |:t
+#+title: Plantilla para Toma de Notas en Clase
+#+date: 2025-07-13
+#+author: Alex Pogo
+#+email: alex.pogo@epn.edu.ec
+#+language: Español
+#+select_tags: export
+#+exclude_tags: noexport
+#+creator: Emacs 27.1 (Org mode 9.7.5)
+#+cite_export: biblatex
+
+#+latex_class: article
+#+latex_class_options:
+#+latex_header:
+#+latex_header_extra:
+#+description:
+#+keywords:
+#+subtitle:
+#+latex_footnote_command: \footnote{%s%s}
+#+latex_engraved_theme:
+#+latex_compiler: pdflatex
+
+#+latex_header: \usepackage{fancyhdr}
+#+latex_header: \usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+#+latex_header: \usepackage{longtable}
+#+latex_header: \fancyhead[R]{}
+#+latex_header: \setlength\headheight{43.0pt} 
+
+#+bibliography: bibliography.bib
+#+LATEX_HEADER: \usepackage[T1]{fontenc}
+#+LATEX_HEADER: \usepackage[utf8]{inputenc}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+#+LATEX_HEADER: \usepackage[backend=biber,style=ieee]{biblatex}
+
+
+#+begin_export latex
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+#+end_export
+
+
+* 2025-07-08 S8-Buses del Sistema
+** Preguntas y Términos clave (Cue):
+- Memoria :: Módulo que se forma de N palabras de misma longitud. Se le asigna a cada palabra una única dirección
+  numérica. El tipo de operación se muestran por señales de control Read y Write.
+- Procesador :: Se encarga de leer instrucciones y datos, a su vez puede recibir señales de interrupción.
+- E/S :: Un módulo de E/S controla dispositivos externos. Cada una de estas interfaces con dispositivos externos se los nombre
+  'port' y se asigna una dirección a cada uno.
+- Bus :: Camino de comunicaciones compartido entre varios dispositivos.
+- Lineas de datos :: Transmiten datos entre módulos.
+- Líneas de dirección :: Definen el origen o destino de los datos.
+- Líneas de control :: Gestionan el uso del bus de datos y direcciones.
+- Bus local :: Conecta directamente el procesador con la caché y controlador de E/S.
+- Bus del sistema :: Enlaza la memoria principal con el bus localy otros módulos.
+- Bus de expansión :: Interconecta dispositivos periféricos.
+- Bus tipo dedicado :: Líneas asignadas permanentemente.
+- Bus tipo multiplexado :: Líneas compartidas.
+- Método de arbitraje centralizado :: Un controlador asigna el acceso a un bus.
+- Método de arbitraje distribuido :: Cada módulo decide colaborativamente.
+- Temporización sincronica :: Eventos coordinados por ciclos de reloj.
+- Temporización asincronica :: Eventos se activan por señales previas.
+- Bus de datos :: Más ancho es igual a mayor cantidad de bits transferidos.
+- Bus de direcciones :: Más ancho es igual a mayor rango de direcciones.
+- **Tipos de transferencia de datos:** \\
+  - Operaciones básicas: Lectura y escritura.
+  - Operaciones combinadas: Protreger datos compartidos y verificar datos.
+  - Transferencia de datos: Dirección inicial y multiples datos consecutivos.
+- Interconexión punto a punto :: Es una forma de conectar componentes en sistemas de cómputo.  
+- QPI :: QuickPath Interconnect de Intel.
+- PCI :: Periheral Component Interconnect. Bus popular de alto ancho de banda.
+- PCI Express ::
+- Chipset ::  Admite múltiples puertos PCIe.
+- **Arquitectura de protocolo PCIe:**\\
+  - Física: Un puerto PCIe puede proporcionar 1,4,6,16,32.
+  - Transacción: Recibe solicitudes de lectura y escritura de un software.
+  - Transaction Layer(TL): Genera paquetes TLP a partir de solicitudes de lectura/escritura.
+- **Tipos de transacción:** \\
+  - Posted: no esperan respuesta.
+  - Non-posted: requieren respuesta.
+  - Completion: respuestas a non-posted.
+** Notas (Notes):
+- La computadora se forma a partir de conjuntos de módulos principales. Las líneas que unen los
+módulos se llaman estructura de interconexióN. Los 3 elementos principales que la conforman son:
+ 1. Memoria: El módulo se forma de N palabras de misma longitud
+ 2. Procesador: Se encarga de leer instrucciones y datos, estos se escriben una vez procesados, utiliza
+    señales para manejar el funcionamiento del sistema.
+ 3. E/S: La E/S son similares a la memoria, operaciones como leer y escribir.
+- Un bus al ser un camino de comunicación, puede transmitir señal en un momento dado, ya que múltiples transmisiones pueden generar
+distorsiones. Los dispositivos conectados al bus pueden acceder a las señales transmitidas.
+Un bus esta compuesto por líneas de comunicación, las líneas pueden trabajar en paralelo, permitiendo transmitir varios bits a la vez.
+- Estructura del bus:
+  - El bus de sistema esta compuesto entre 50 y 100 líneas.
+  - Se agrupan tres tipos:
+    1. Líneas de datos
+    2. Líneas de dirección
+    3. Líneas de control
+  - Todos los dispositivos comparten estas líneas, por lo que su uso debe estar coordinado.
+- Las señales de control más comunes que tenemos son: Memory write, Memory read, I/O write, I/O read, Transfer ACK, Bus request,
+  Bus grant, Interrupt request, Interrupt ACK.
+- Componentes del bus:
+  - Reloj(clock): Sincroniza las operaciones del sistema.
+  - Reloj(inicio): Inicializa los módulos conectados.
+- Protocolo de comunicación
+Envio de datos:
+ 1. El módulo solicita control del bus.
+ 2. Transfiere los datos.
+Solicitud de datos:
+ 1. El módulo solicita control del bus.
+ 2. Envía la solicitud mediante líneas de control/dirección.
+ 3. Espera la respuesta del otro módulo.
+- Jerarquía de Buses Múltiples: Los buses múltiples mejoran la eficiencia del sistema, se organizan jerárquicamente para evitar
+  cuellos de botella. Existen problemas al haber un bus único como:
+  - Retardo de propagación: A mayor número de dispositivos, mayor retardo.
+  - Cuello de botella: El bus se satura si hay muchas transferencias simultáneas.
+- Método de Arbitraje: Es el mecanismo que determina que módulo puede usar el bus en un momento dado. 
+- A diferencia de los buses, donde varios dispositivos comparten una única vía de comunicación, en la interconexión punto a punto
+  cada componente se conectra directamente a otros.
+- QPI utiliza protocolos en capas y transmite datos en forma de paquetes, asegurando velocidad. Cuenta con cuatro capas:
+  - Physical: Cables físicos que transportan señales.
+  - Link: Unidad de transferencia de 80 bits que opera a nivel de flit.
+  - Routing: Proporciona el marco para direccionar paquetes a través de la red de interconexión.
+  - Protocol: Conjunto de reglas de alto nivel para intercambio de paquetes.
+- Desde un chipset pueden conectarse: Switch, PCIe endpoint, Legacy endponti, PCI brigde.
+- La arquitectura de protocolo PCIe, tiene varias capas: física, enlace de datos y transacción.
+- PCIe es una arquitectura punto a punto.  
+    
+** Enlaces de Interés
+- [[https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/][Página web de Cornell University sobre Toma de Notas]]
+** Resumen (Summary):
+Componentes principales de la computadora:
+- Memoria: Conjunto de palabras de igual longitud para almacenar datos/instrucciones.
+- Procesador: Lee, ejecuta y controla el flujo de instrucciones mediante señales.
+- E/S (Entrada/Salida): Similar a la memoria, permite operaciones de lectura y escritura hacia periféricos.
+Estructura de interconexión: el bus. El bus es una vía compartida de comunicación entre módulos.
+Solo un dispositivo transmite a la vez para evitar interferencias.
+-Líneas paralelas: Permiten enviar varios bits simultáneamente.
+Tipos de líneas en un bus:
+- Datos: Transportan información entre componentes.
+- Dirección: Indican la fuente o destino de los datos.
+- Control: Coordinan operaciones como lectura, escritura, interrupciones, etc.
+Otros elementos del bus:
+- Reloj (Clock): Sincroniza todas las operaciones del sistema.
+- Reloj (Inicio): Inicializa los módulos conectados.
+Jerarquía y arbitraje de buses
+-Buses múltiples: Se organizan jerárquicamente para evitar cuellos de botella y reducir retardos.
+Problemas del bus único:
+- Retardo de propagación: Aumenta con más dispositivos.
+- Cuello de botella: Cuando múltiples dispositivos requieren acceso simultáneo.
+- Método de arbitraje: Decide qué módulo puede usar el bus en un momento dado.
+Conexiones punto a punto
+A diferencia del bus, la interconexión punto a punto conecta cada módulo directamente, mejorando velocidad y eficiencia.
+Protocolos modernos: QPI y PCIe
+- QPI (QuickPath Interconnect) – conexión punto a punto
+- PCIe (Peripheral Component Interconnect Express)
+Capas de la arquitectura:
+- Física: Señales eléctricas y conectores.
+- Enlace de datos: Corrección de errores y control de flujo.
+- Transacción: Generación, envío y recepción de paquetes.
+
+#+print_bibliography: 
+ 

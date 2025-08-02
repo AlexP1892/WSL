@@ -1,0 +1,235 @@
+% Created 2025-07-29 Tue 22:52
+% Intended LaTeX compiler: pdflatex
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+\usepackage{longtable}
+\fancyhead[R]{}
+\setlength\headheight{43.0pt}
+\author{Alex Pogo}
+\date{2025-07-25}
+\title{Taller de Comandos Linux}
+\hypersetup{
+ pdfauthor={Alex Pogo},
+ pdftitle={Taller de Comandos Linux},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.7.5)}, 
+ pdflang={Español}}
+\begin{document}
+
+\maketitle
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+
+
+\section{Objetivos}
+\label{sec:org7b2dd32}
+
+\begin{itemize}
+\item Conocer el funcionamiento del terminal de \emph{Linux}
+\item Aprender a manejar comandos del terminal de \emph{Linux}
+\end{itemize}
+
+\section{Instrucciones}
+\label{sec:orge5c3c40}
+Este taller/tutorial de comandos de Linux tiene por objetivo ejercitar
+en la aplicación de comandos estudiados en clase. Para esto siga las
+Instrucciones indicadas en cada uno de los numerales. Ejecute los
+ejercicios llenando los comandos adecuados dentro de los bloques de
+código de Emacs Org. Los resultados de la ejecución se obtienen
+haciendo \texttt{C-c C-c}
+
+Para todos los ejercicios se sugiere o bien usar directamente un
+distro de \emph{Linux} o el \emph{WSL} configurado para la clase de
+\emph{Arquitectura de Computadores}.
+
+\begin{enumerate}
+\item Utilice \texttt{cd} para localizarse en la posición de home de su usuario y
+verifique ejecutando el comando \texttt{pwd}
+\begin{verbatim}
+cd
+pwd
+\end{verbatim}
+
+\begin{verbatim}
+/home/alex_1805
+\end{verbatim}
+
+\item Cree tres directorios denominados FashionData, Train y
+Test. Verifique usando el comando \texttt{ls}
+\begin{verbatim}
+mkdir FashionData
+mkdir Train
+mkdir Test
+ls
+\end{verbatim}
+\end{enumerate}
+\begin{center}
+\begin{tabular}{l}
+EPN-Lectures\\[0pt]
+FashionData\\[0pt]
+IntroSistemasInformacion\\[0pt]
+Miniforge3-Linux-x86\textsubscript{64.sh}\\[0pt]
+ProyectoArquiI\\[0pt]
+TallerComandosLinux.org\\[0pt]
+TallerComandosLinux.org:Zone.Identifier\\[0pt]
+Tarea\\[0pt]
+Tarea.pdf\\[0pt]
+Tarea.tex\\[0pt]
+Test\\[0pt]
+Train\\[0pt]
+miniforge3\\[0pt]
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item Investigue sobre el comando \texttt{wget} y utilícelo para descargar en
+\textasciitilde{}/FashionData los datos de train y test del /Fashion-Mnist desde el
+siguiente enlace: \href{https://github.com/zalandoresearch/fashion-mnist}{fashion-mnist}
+\begin{enumerate}
+\item Imágenes de entrenamiento:
+
+\url{http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-images-idx3-ubyte.gz}
+\item Etiquetas de entrenamiento:
+
+\url{http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-labels-idx1-ubyte.gz}
+\item Imágenes de prueba:
+
+\url{http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-images-idx3-ubyte.gz}
+\item Etiquetas de prueba:
+
+\url{http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-labels-idx1-ubyte.gz}
+\end{enumerate}
+\begin{verbatim}
+wget http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-labels-idx1-ubyte.gz
+wget http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-labels-idx1-ubyte.gz
+wget http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-images-idx3-ubyte.gz
+wget http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-labels-idx1-ubyte.gz 
+\end{verbatim}
+\item Utilice el comando \texttt{mv} de manera recursiva para pasar los datos de
+entrenamiento a la carpeta \textasciitilde{}/Train
+\begin{verbatim}
+cd
+pwd
+mv train-* Train/
+\end{verbatim}
+
+\begin{verbatim}
+/home/alex_1805
+\end{verbatim}
+
+\item Utilice el comando \texttt{mv} de manera recursiva para pasar los datos de
+prueba a la carpeta \textasciitilde{}/Test
+\begin{verbatim}
+cd
+pwd
+mv train-* Train/
+\end{verbatim}
+
+\begin{verbatim}
+/home/alex_1805
+\end{verbatim}
+
+\item Verifique que la carpeta FashionData está vacía
+\begin{verbatim}
+cd
+cd FashionData
+ls
+\end{verbatim}
+\item Los archivos anteriores están comprimidos. Investigue como
+descomprimir usando el comando \texttt{tar}. Si es necesario realice la
+instalación del comando. Descomprima los archivos en sus
+respectivas carpetas. Apunte el comando utilizado para la descompresión.
+\begin{verbatim}
+gunzip train-images-idx3-ubyte.gz
+gunzip train-labels-idx1-ubyte.gz
+gunzip t10k-images-idx3-ubyte.gz
+gunzip t10k-labels-idx1-ubyte.gz
+\end{verbatim}
+\item Una vez completa la descompresión, elimine los archivos
+.gz. Verifique las carpetas finales usando \texttt{ls}
+
+No fue necesario, porque se utilizo gunzip.
+\item Mueva recursivamente las carpetas \textasciitilde{}/Train y \textasciitilde{}/Test dentro de \textasciitilde{}/FashionData
+\begin{verbatim}
+mv Train/ FashionData/
+ mv Test/ FashionData/
+\end{verbatim}
+
+\item Se desea realizar un registro climatológico de la ciudad de
+Quito. Para esto, escriba un script de Python/Java que permita
+obtener datos climatológicos desde el API de
+\href{https://openweathermap.org/current\#one}{openweathermap}. Considere la latitud y la longitud de Quito como
+(-0.2299, -78.5249), respectivamente. Los resultados obtenidos de
+la consulta al API se escriben en un archivo
+\emph{clima-quito-hoy.csv}. Cada ejecución del script debe almacenar
+nuevos datos en el archivo. Investigue sobre \textbf{crontab} y utilícelo
+para obtener datos del API de \emph{openweathermap} cada 5 minutos
+mediante la ejecución de un archivo ejecutable denominado
+\emph{get-weather.sh}. Verifique los resultados. Todas las operaciones
+se realizan en Linux o en el WSL. Las etapas del problema se
+subdividen en:
+\begin{enumerate}
+\item Crear su API gratuito en \href{https://openweathermap.org/current\#one}{openweathermap}
+\item Escribir un script en Python/Java que realice la consulta al API
+y escriba los resultados en \emph{clima-quito-hoy.csv}
+\begin{verbatim}
+import csv
+import json
+import datetime
+import os
+
+
+API_KEY = "16f7df2e30eff6d81c157efb5989dc4b"
+LAT = -0.2299
+LON = -78.5249
+BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
+CSV_FILE = "/clima-quito.csv"
+
+url = f"{BASE_URL}?lat={LAT}&lon={LON}&appid={API_KEY}&units_metric"
+
+#La solicitud se realiza
+try:
+    response = requets.get(url)
+    response.raise_for_status()
+    data = response.json()
+
+    if data["cod"] == 200:
+    # Se obtiene el dia y la hora en donde se obtuvo la temperatura   
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # Se obtiene la temperatura
+    temperature = data["main"]["temp"]      
+    # Se colocan los datos en una fila
+    fila = [timestamp, temperature]
+
+     with open(CSV_FILE, mode="a", newline="", encoding="utf-8") as file:
+     writer = csv.writer(file)
+     if not file_exists:
+     writer.writerow(["Marca de Tiempo", "Temperatura (°C)"]) 
+     writer.writerow(row)
+     print(f"Datos escritos en {CSV_FILE}: {row}")
+     else:
+     print(f"Error en el API: {data['message']}")
+\end{verbatim}
+\item Desarrollar un ejecutable \emph{get-weather.sh} para ejecutar el
+programa Python/Java.
+\item Configurar Crontab para la adquisición de datos. Escriba el
+comando configurado.
+\end{enumerate}
+\end{enumerate}
+\end{document}

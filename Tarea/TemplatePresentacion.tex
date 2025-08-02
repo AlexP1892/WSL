@@ -1,0 +1,159 @@
+% Created 2025-07-01 Tue 23:20
+% Intended LaTeX compiler: pdflatex
+\documentclass[presentation]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, american]{babel}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{/home/alex_1805/Tarea/bibliography.bib}
+\usepackage{lipsum}
+\usetheme{default}
+\usecolortheme{}
+\usefonttheme{}
+\useinnertheme{}
+\useoutertheme{}
+\author{Alex Pogo}
+\date{2025-07-01}
+\title{TemplatePresentacion}
+
+\hypersetup{
+ pdfauthor={Alex Pogo},
+ pdftitle={TemplatePresentacion},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.7.5)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\begin{frame}{Outline}
+\tableofcontents
+\end{frame}
+
+
+\section{Elaboración de un microprocesador}
+\label{sec:org108847c}
+
+\begin{frame}[label={sec:org0e4ad0c}]{Elaboración de un microprocesador}
+\begin{columns}
+\begin{column}{0.5\columnwidth}
+\begin{itemize}
+\item 1.Primero, se fabrica un monocristal. Este proviene de la arena, que es compuesta
+principalmente por silicio. Este material se funde, asi formandose el cristal.
+\item 2.De este cristal, se cortan los extremos y la superficie exterior, obteniendo un
+cilindro perfecto. Este cilindro se corta en obleas, de menos de 1mm de espesor.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\columnwidth}
+\begin{itemize}
+\item 3.Las obleas son pulidas hasta que sean totalmente planas. Se recubren una capa aislante
+de oxido de silicio.
+\item 4.Dibujado de transistores que tendra cada microprocesador
+\item 5.Cada capa pintada, puede permitir atomos de aluminio o cobre, para ser parte de los
+transistores.
+\item 6.No se utiliza luz visible para los transistores.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[label={sec:org6b240e9}]{Elaboración de un microprocesador}
+\begin{itemize}
+\item 7.Tras este proceso, se corta los microprocesadores de la plancha.
+\item 8.Cada placa, sera dotada de una capsula.
+\item 9.Este proceso demora de 2 a 3 meses en ser completado.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Diapositiva División de Texto Largo}
+\alert{\alert{También se puede hacer que automáticamente se divida la presentación
+de un texto largo en varias presentaciones}}
+
+\lipsum[1-3]
+\end{frame}
+
+\begin{frame}[label={sec:orge68d35f},fragile]{Diapositiva Referencias}
+ \begin{itemize}
+\item Insertar referencias hace uso del comando
+\end{itemize}
+\begin{verbatim}
+M-x org-cite-insert
+\end{verbatim}
+
+\begin{itemize}
+\item Una vez que se ejecuta, Emacs leerá el archivo .bib
+\item seleccionamos la referencia de interes y salimos con \texttt{C-RET}
+\end{itemize}
+
+\begin{block}{Ejemplo}
+Este es un ejemplo para indicar como aparece una cita de
+\autocite{knuth1984literate}
+\end{block}
+\end{frame}
+
+\section{Sección2}
+\label{sec:org3866735}
+
+
+\begin{frame}[label={sec:orgfa25959}]{Diapositiva Incrustar código \LaTeX}
+Se puede utilizar directamente comandos de \LaTeX
+
+\begin{equation}
+\frac{1}{N}\sum_{i=0}^N(y_i-\hat{y}_i)^2
+\end{equation}
+\end{frame}
+
+\begin{frame}[label={sec:orgf990ff1}]{Diapositiva Insertar Imágenes}
+La Figura \ref{fig:org3b21fc9} es un ejemplo de incrustar una imagen en un slide
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight]{logoEpn.jpg}
+\caption{\label{fig:org3b21fc9}Titulo de la Figura}
+\end{figure}
+\end{frame}
+
+\begin{frame}[label={sec:orgbb7cf22},fragile]{Diapositiva Insertar Tablas}
+ \begin{itemize}
+\item Revisar \href{https://orgmode.org/manual/Images-in-LaTeX-export.html}{\LaTeX{} export in Org}
+\item Ingresar al manual de org desde la ayuda de Emacs: \texttt{C-h RET} y buscar ORG Manual
+\end{itemize}
+\end{frame}
+\section{Sección3}
+\label{sec:org5bf4c9a}
+
+\begin{frame}[label={sec:orgaff9111}]{Diapositiva Apa}
+Creo que también es factible hacer citas apa usando \parencite{knuth1984literate} pero
+la búsqueda del nombrede la referencia no se automatiza.
+\end{frame}
+
+\begin{frame}[label={sec:org5ea30f5},fragile]{Diapositiva Beamer Mode y Generación PDF}
+ \begin{enumerate}
+\item Es importante habilitar el modo beamer: \texttt{M-x org-beamer-mode}
+\item La exportación de pdf se hace con
+\end{enumerate}
+\begin{verbatim}
+M-x org-beamer-export-to-pdf
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[label={sec:orgf8fd57f}]{Diapositiva 33}
+\end{frame}
+
+\section{Referencias}
+\label{sec:orge91d6cc}
+\begin{frame}[allowframebreaks]{Referencias}
+\printbibliography
+\end{frame}
+\end{document}

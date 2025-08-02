@@ -1,0 +1,218 @@
+% Created 2025-07-13 Sun 16:32
+% Intended LaTeX compiler: pdflatex
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+\usepackage{longtable}
+\fancyhead[R]{}
+\setlength\headheight{43.0pt}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, ]{babel}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{/home/alex_1805/Tarea/bibliography.bib}
+\author{Alex Pogo}
+\date{2025-07-13}
+\title{Plantilla para Toma de Notas en Clase}
+\hypersetup{
+ pdfauthor={Alex Pogo},
+ pdftitle={Plantilla para Toma de Notas en Clase},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.7.5)}, 
+ pdflang={Español}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+
+
+\section{2025-07-08 S8-Buses del Sistema}
+\label{sec:org249d9e0}
+\subsection{Preguntas y Términos clave (Cue):}
+\label{sec:org33d2c16}
+\begin{description}
+\item[{Memoria}] Módulo que se forma de N palabras de misma longitud. Se le asigna a cada palabra una única dirección
+numérica. El tipo de operación se muestran por señales de control Read y Write.
+\item[{Procesador}] Se encarga de leer instrucciones y datos, a su vez puede recibir señales de interrupción.
+\item[{E/S}] Un módulo de E/S controla dispositivos externos. Cada una de estas interfaces con dispositivos externos se los nombre
+'port' y se asigna una dirección a cada uno.
+\item[{Bus}] Camino de comunicaciones compartido entre varios dispositivos.
+\item[{Lineas de datos}] Transmiten datos entre módulos.
+\item[{Líneas de dirección}] Definen el origen o destino de los datos.
+\item[{Líneas de control}] Gestionan el uso del bus de datos y direcciones.
+\item[{Bus local}] Conecta directamente el procesador con la caché y controlador de E/S.
+\item[{Bus del sistema}] Enlaza la memoria principal con el bus localy otros módulos.
+\item[{Bus de expansión}] Interconecta dispositivos periféricos.
+\item[{Bus tipo dedicado}] Líneas asignadas permanentemente.
+\item[{Bus tipo multiplexado}] Líneas compartidas.
+\item[{Método de arbitraje centralizado}] Un controlador asigna el acceso a un bus.
+\item[{Método de arbitraje distribuido}] Cada módulo decide colaborativamente.
+\item[{Temporización sincronica}] Eventos coordinados por ciclos de reloj.
+\item[{Temporización asincronica}] Eventos se activan por señales previas.
+\item[{Bus de datos}] Más ancho es igual a mayor cantidad de bits transferidos.
+\item[{Bus de direcciones}] Más ancho es igual a mayor rango de direcciones.
+\item \textbf{\textbf{Tipos de transferencia de datos:}} \\[0pt]
+\begin{itemize}
+\item Operaciones básicas: Lectura y escritura.
+\item Operaciones combinadas: Protreger datos compartidos y verificar datos.
+\item Transferencia de datos: Dirección inicial y multiples datos consecutivos.
+\end{itemize}
+\item[{Interconexión punto a punto}] Es una forma de conectar componentes en sistemas de cómputo.
+\item[{QPI}] QuickPath Interconnect de Intel.
+\item[{PCI}] Periheral Component Interconnect. Bus popular de alto ancho de banda.
+\item[{PCI Express}] 
+
+\item[{Chipset}] Admite múltiples puertos PCIe.
+\item \textbf{\textbf{Arquitectura de protocolo PCIe:}}\\[0pt]
+\begin{itemize}
+\item Física: Un puerto PCIe puede proporcionar 1,4,6,16,32.
+\item Transacción: Recibe solicitudes de lectura y escritura de un software.
+\item Transaction Layer(TL): Genera paquetes TLP a partir de solicitudes de lectura/escritura.
+\end{itemize}
+\item \textbf{\textbf{Tipos de transacción:}} \\[0pt]
+\begin{itemize}
+\item Posted: no esperan respuesta.
+\item Non-posted: requieren respuesta.
+\item Completion: respuestas a non-posted.
+\end{itemize}
+\end{description}
+\subsection{Notas (Notes):}
+\label{sec:orge30d1cd}
+\begin{itemize}
+\item La computadora se forma a partir de conjuntos de módulos principales. Las líneas que unen los
+\end{itemize}
+módulos se llaman estructura de interconexióN. Los 3 elementos principales que la conforman son:
+\begin{enumerate}
+\item Memoria: El módulo se forma de N palabras de misma longitud
+\item Procesador: Se encarga de leer instrucciones y datos, estos se escriben una vez procesados, utiliza
+señales para manejar el funcionamiento del sistema.
+\item E/S: La E/S son similares a la memoria, operaciones como leer y escribir.
+\end{enumerate}
+\begin{itemize}
+\item Un bus al ser un camino de comunicación, puede transmitir señal en un momento dado, ya que múltiples transmisiones pueden generar
+\end{itemize}
+distorsiones. Los dispositivos conectados al bus pueden acceder a las señales transmitidas.
+Un bus esta compuesto por líneas de comunicación, las líneas pueden trabajar en paralelo, permitiendo transmitir varios bits a la vez.
+\begin{itemize}
+\item Estructura del bus:
+\begin{itemize}
+\item El bus de sistema esta compuesto entre 50 y 100 líneas.
+\item Se agrupan tres tipos:
+\begin{enumerate}
+\item Líneas de datos
+\item Líneas de dirección
+\item Líneas de control
+\end{enumerate}
+\item Todos los dispositivos comparten estas líneas, por lo que su uso debe estar coordinado.
+\end{itemize}
+\item Las señales de control más comunes que tenemos son: Memory write, Memory read, I/O write, I/O read, Transfer ACK, Bus request,
+Bus grant, Interrupt request, Interrupt ACK.
+\item Componentes del bus:
+\begin{itemize}
+\item Reloj(clock): Sincroniza las operaciones del sistema.
+\item Reloj(inicio): Inicializa los módulos conectados.
+\end{itemize}
+\item Protocolo de comunicación
+\end{itemize}
+Envio de datos:
+\begin{enumerate}
+\item El módulo solicita control del bus.
+\item Transfiere los datos.
+\end{enumerate}
+Solicitud de datos:
+\begin{enumerate}
+\item El módulo solicita control del bus.
+\item Envía la solicitud mediante líneas de control/dirección.
+\item Espera la respuesta del otro módulo.
+\end{enumerate}
+\begin{itemize}
+\item Jerarquía de Buses Múltiples: Los buses múltiples mejoran la eficiencia del sistema, se organizan jerárquicamente para evitar
+cuellos de botella. Existen problemas al haber un bus único como:
+\begin{itemize}
+\item Retardo de propagación: A mayor número de dispositivos, mayor retardo.
+\item Cuello de botella: El bus se satura si hay muchas transferencias simultáneas.
+\end{itemize}
+\item Método de Arbitraje: Es el mecanismo que determina que módulo puede usar el bus en un momento dado.
+\item A diferencia de los buses, donde varios dispositivos comparten una única vía de comunicación, en la interconexión punto a punto
+cada componente se conectra directamente a otros.
+\item QPI utiliza protocolos en capas y transmite datos en forma de paquetes, asegurando velocidad. Cuenta con cuatro capas:
+\begin{itemize}
+\item Physical: Cables físicos que transportan señales.
+\item Link: Unidad de transferencia de 80 bits que opera a nivel de flit.
+\item Routing: Proporciona el marco para direccionar paquetes a través de la red de interconexión.
+\item Protocol: Conjunto de reglas de alto nivel para intercambio de paquetes.
+\end{itemize}
+\item Desde un chipset pueden conectarse: Switch, PCIe endpoint, Legacy endponti, PCI brigde.
+\item La arquitectura de protocolo PCIe, tiene varias capas: física, enlace de datos y transacción.
+\item PCIe es una arquitectura punto a punto.
+\end{itemize}
+
+\subsection{Enlaces de Interés}
+\label{sec:org85188f3}
+\begin{itemize}
+\item \href{https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/}{Página web de Cornell University sobre Toma de Notas}
+\end{itemize}
+\subsection{Resumen (Summary):}
+\label{sec:org728bb87}
+Componentes principales de la computadora:
+\begin{itemize}
+\item Memoria: Conjunto de palabras de igual longitud para almacenar datos/instrucciones.
+\item Procesador: Lee, ejecuta y controla el flujo de instrucciones mediante señales.
+\item E/S (Entrada/Salida): Similar a la memoria, permite operaciones de lectura y escritura hacia periféricos.
+\end{itemize}
+Estructura de interconexión: el bus. El bus es una vía compartida de comunicación entre módulos.
+Solo un dispositivo transmite a la vez para evitar interferencias.
+-Líneas paralelas: Permiten enviar varios bits simultáneamente.
+Tipos de líneas en un bus:
+\begin{itemize}
+\item Datos: Transportan información entre componentes.
+\item Dirección: Indican la fuente o destino de los datos.
+\item Control: Coordinan operaciones como lectura, escritura, interrupciones, etc.
+\end{itemize}
+Otros elementos del bus:
+\begin{itemize}
+\item Reloj (Clock): Sincroniza todas las operaciones del sistema.
+\item Reloj (Inicio): Inicializa los módulos conectados.
+\end{itemize}
+Jerarquía y arbitraje de buses
+-Buses múltiples: Se organizan jerárquicamente para evitar cuellos de botella y reducir retardos.
+Problemas del bus único:
+\begin{itemize}
+\item Retardo de propagación: Aumenta con más dispositivos.
+\item Cuello de botella: Cuando múltiples dispositivos requieren acceso simultáneo.
+\item Método de arbitraje: Decide qué módulo puede usar el bus en un momento dado.
+\end{itemize}
+Conexiones punto a punto
+A diferencia del bus, la interconexión punto a punto conecta cada módulo directamente, mejorando velocidad y eficiencia.
+Protocolos modernos: QPI y PCIe
+\begin{itemize}
+\item QPI (QuickPath Interconnect) – conexión punto a punto
+\item PCIe (Peripheral Component Interconnect Express)
+\end{itemize}
+Capas de la arquitectura:
+\begin{itemize}
+\item Física: Señales eléctricas y conectores.
+\item Enlace de datos: Corrección de errores y control de flujo.
+\item Transacción: Generación, envío y recepción de paquetes.
+\end{itemize}
+
+\printbibliography
+\end{document}

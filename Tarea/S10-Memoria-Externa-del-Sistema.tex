@@ -1,0 +1,177 @@
+% Created 2025-07-14 Mon 12:03
+% Intended LaTeX compiler: pdflatex
+\documentclass[presentation]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usetheme{Berlin}
+\usecolortheme{}
+\usefonttheme{}
+\useinnertheme{}
+\useoutertheme{}
+\author{Alex Pogo, Priscila Morales, Domenica Iza, Damian Ushiña, Emily Dias}
+\date{}
+\title{S10-Memoria-Externa-del-Sistema}
+
+\hypersetup{
+ pdfauthor={Alex Pogo, Priscila Morales, Domenica Iza, Damian Ushiña, Emily Dias},
+ pdftitle={S10-Memoria-Externa-del-Sistema},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.3)}, 
+ pdflang={Spanish}}
+\begin{document}
+
+\maketitle
+\begin{frame}{Outline}
+\tableofcontents
+\end{frame}
+
+
+
+
+
+\section{Estructura del sistema de Memoria Externa}
+\label{sec:org34602b2}
+\section{Discos Magnéticos}
+\label{sec:orgc01d368}
+\begin{frame}[label={sec:org2ff5549}]{Discos Magnéticos}
+Un disco magnético es un plato circular construido con un material no magnético, llamado sustrato,
+cubierto por un material magnetizable. El sustrato es de aluminio o una aleación de
+aluminio.
+
+Recientemente, se han utilizado sustratos de cristal. Estos tienen una serie de ventajas como:
+\begin{itemize}
+\item Mejora en la uniformidad de la superficie magnética para incrementar la fiabilidad del disco.
+\item Reducción significativa de de los defectos en toda la superficie lo que ayuda a reducir los errores
+de lectura/escritura.
+\item Mejor rigidez para reducir la dinámica del disco.
+\item Mayor capacidad para resistir golpes y daños.
+\end{itemize}
+\end{frame}
+\begin{frame}[label={sec:org3206122}]{Mecanismo de Lectura y Escritura Magnética}
+\begin{itemize}
+\item Los discos almacenan datos y después se recuperan del disco a través de una bobina, llamada cabeza;
+en muchos sistemas, hay dos cabezas, una de lectura y otra de escritura.
+\item Durante una operación de lectura o escritura, la cabeza permanece inmóvil mientras
+el plato rota bajo ella.
+\item \alert{\alert{Escritura:}} La escritura utiliza una bobina que genera un campo magnético al pasar corriente eléctrica, grabando
+patrones magnéticos en el disco según la polaridad de la corriente(positiva y negativa).La
+cabeza de lectura está hecha de un material fácilmente magnetizable.
+\end{itemize}
+\end{frame}
+\begin{frame}[label={sec:orgf285262}]{Mecanismo de Lectura y Escritura Magnética}
+\begin{itemize}
+\item \alert{\alert{Lectura tradicional:}} Esta lectura se basa en el hecho de que un campo magnético en
+movimiento respecto a una bobina, induce una corriente eléctrica en la bobina. Cuando la superficie del
+disco pasa bajo la cabeza, en esta se genera una corriente de la misma polaridad que la produjo la grabación
+magnética. Esta cabeza era igual a la de escritura y se usan en disquetes y discos duros antiguos.
+\item \alert{\alert{Lectura moderna:}} Los discos duros modernos utilizan una cabeza separada con un sensor magnetoresistivo
+(MR). Este sensor varia su resistencia eléctrica según la magentización del medio. Al circular una corriente, los cambios
+de resistencia detectan señales de tensión, que permiten leer los datos con mayor rapidez.
+\end{itemize}
+\end{frame}
+\begin{frame}[label={sec:org49a367e}]{Figura de una cabeza de escritura y lectura}
+\begin{center}
+\includegraphics[width=.9\linewidth]{./figuralectescr.jpg}
+\end{center}
+\end{frame}
+\begin{frame}[label={sec:orgbf86760}]{Organización y Formato de Datos}
+La cabeza de lectura/escritura es un pequeño dispositivo que lee o escribe datos en una zona del disco llamada pista,
+mientras el plato gira. \\[0pt]
+Las pistas son anillos concéntricos sobre la superficie del disco, separados por bandas vacías para evitar errores por
+desalineamiento o interferencia. Cada pista se divide en sectores(generalmente de 512 bytes), separados entre sí por
+espacios vacíos para evitar errores. \\[0pt]
+\end{frame}
+\begin{frame}[label={sec:org7d3bd8d}]{Métodos de organización de un disco}
+\begin{itemize}
+\item \alert{\alert{Velocidad angular constante(CAV):}} El disco gira a una velocidad fija. Aunque los bits más
+cercanos al centro pasan más lentamente, el espacio entre bits se ajusta para compensar. Su ventaja es el fácil
+direccionamiento (pista + sector), pero desaprovecha espacios en pistas externas.
+\item \alert{\alert{Grabación en varias zonas:}} El disco se divide en zonas concéntricas(usualmente 16), cada una con un número constante
+de bits por pista. Su ventaja implica que en las zonas externas tienen más sectores, aumentando la capacidad total del disco,
+a cambio de implicar una circuitería mas compleja, además de una variación en el tiempo de lectura/escritura
+según la zona.
+\end{itemize}
+\end{frame}
+\begin{frame}[label={sec:org7b3d065}]{Comparación de los métodos de organización de un disco}
+\begin{center}
+\includegraphics[width=.9\linewidth]{./compARQ.jpg}
+\end{center}
+\end{frame}
+\begin{frame}[label={sec:orgada0ec6}]{Formato de grabación}
+Cada pista tiene un formato especial con sectores que contienen:
+\begin{itemize}
+\item Dato de usuario(por ejemplo 512 bytes)
+\item Información de control:
+\begin{enumerate}
+\item Campo ID: Identificador único del sector. \\[0pt]
+\item Byte SINCRO: Patrón que marca el inicio del sector. \\[0pt]
+\item Número de pista. \\[0pt]
+\item Número de cabeza.
+\end{enumerate}
+\end{itemize}
+\end{frame}
+\begin{frame}[label={sec:orgdf6e035}]{Características Físicas (E1, 7, 202)(E1,11,240)}
+\end{frame}
+\begin{frame}[label={sec:org6917a83}]{Parámetros para Medir Prestaciones del Disco (E1, 7, 204)(E1,11,241)}
+\begin{itemize}
+\item No olvide escribir las ecuaciones en Latex
+\item Usar doble \$\$ hace que la ecuación quede escrita en una sola línea
+\end{itemize}
+
+$$T_a = T_s+\frac{1}{2r}+\frac{b}{rN}$$
+\end{frame}
+
+\begin{frame}[label={sec:org5138d77}]{Ejercicios (E1)}
+\begin{itemize}
+\item Explique algunos ejercicios de la literatura
+\end{itemize}
+\end{frame}
+\section{RAID (E2, 7, 208)(E2,11,245)}
+\label{sec:orgdb6002b}
+\begin{frame}[label={sec:org876b1da}]{NIVEL RAID 0}
+\end{frame}
+\begin{frame}[label={sec:org96d463a}]{NIVEL RAID 1}
+\end{frame}
+\begin{frame}[label={sec:orge37b8f6}]{NIVEL RAID 2}
+\end{frame}
+\begin{frame}[label={sec:org4218cd2}]{NIVEL RAID 3}
+\end{frame}
+\begin{frame}[label={sec:org788e296}]{NIVEL RAID 4}
+\end{frame}
+\begin{frame}[label={sec:org2da63fa}]{NIVEL RAID 5}
+\end{frame}
+\begin{frame}[label={sec:orgf51ba7a}]{NIVEL RAID 6}
+\end{frame}
+\begin{frame}[label={sec:orgd5b7271}]{NIVEL RAID 10 (Consultar aparte ya que no está en los libros)}
+\end{frame}
+
+\section{Discos de Estado Sólido (E3,11,255)}
+\label{sec:orgde2036d}
+\begin{frame}[label={sec:orgde6a0d6}]{Discos de Estado Sólido}
+\begin{itemize}
+\item Información disponible en la décima edición de Stallings
+\end{itemize}
+\end{frame}
+\begin{frame}[label={sec:orgc7c6914}]{Organización del SSD (E3,11,256)}
+\end{frame}
+\begin{frame}[label={sec:orgcffe19c}]{Problemas Prácticos (E3,11,256)}
+\end{frame}
+\section{Memoria Óptica (E4,11,258)}
+\label{sec:orge9b4dcd}
+\begin{frame}[label={sec:org906b7ec}]{Disco Compacto}
+\end{frame}
+\begin{frame}[label={sec:orgb62adb8}]{DVD}
+\end{frame}
+\begin{frame}[label={sec:org57ed57e}]{Discos de Alta Definición}
+\end{frame}
+\end{document}

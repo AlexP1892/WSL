@@ -1,0 +1,91 @@
+% Created 2025-07-25 Fri 20:37
+% Intended LaTeX compiler: pdflatex
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+\usepackage{longtable}
+\fancyhead[R]{}
+\setlength\headheight{43.0pt}
+\author{Alex Pogo}
+\date{2025-07-25}
+\title{Taller Almacenamiento Externo}
+\hypersetup{
+ pdfauthor={Alex Pogo},
+ pdftitle={Taller Almacenamiento Externo},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.7.5)}, 
+ pdflang={Español}}
+\begin{document}
+
+\maketitle
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+
+
+\section{Objetivos}
+\label{sec:org023f4ca}
+
+\begin{itemize}
+\item Familiarizar al estudiante con herramientas de visualización de ocupación del disco duro
+\end{itemize}
+
+\section{Instrucciones}
+\label{sec:org281add8}
+\begin{enumerate}
+\item Si dispone de un sistema operativo Windows instale el programa
+\href{https://windirstat.net/download.html}{WinDirStat} o en su defecto, si dispone de un sistema operativo
+Linux, puede ocupar la herramienta \emph{Disk} o instalar \href{https://installati.one/install-qdirstat-ubuntu-20-04/}{qdirstat}:
+
+\begin{verbatim}
+sudo apt-get update
+sudo apt-get -y install qdirstat
+\end{verbatim}
+
+\item Ejecute el programa y obtenga un mapa de la ocupación de su disco.
+\item Inserte una captura indicando el mapa de ocupación de su disco duro.
+\begin{center}
+\includegraphics[width=.9\linewidth]{./windir.jpg}
+\end{center}
+\end{enumerate}
+
+\section{Preguntas}
+\label{sec:org68bb235}
+\begin{enumerate}
+\item ¿En qué puede servirle programas como qdirstat o WinDirStat?
+
+Al utilizar cualquiera de estos programas, podemos ver como esta distribuido el espacio en el disco, viendo todo tipo de archivos
+como aplicaciones, imagenes, programas que estan ocupando espacio. Con esta información podemos hacer una liberación de espacio
+ya sea eliminando o moviendo los archivos del disco.
+
+\item ¿Cómo opera el mapa que los programas proveen? Describa sus observaciones.
+
+Se puede ver el tamaño de cada archivo que estan en el disco, y cada uno de estos archivos estan representados por rectangulos o cuadrados de
+diferentes colores.
+Además, entre más grande sea el rectángulo o cuadrado más espacio es el que ocupa.
+
+\item Luego de usar el programa ha podido establecer conclusiones sobre
+su uso del espacio de disco duro, escriba tres conclusiones
+relevantes
+\begin{itemize}
+\item Los archivos que más espacio ocupan en este disco son aquellos que tienen su extensión .dll y también archivos sin extensión.
+\item Tambien permitió ver que archivos todavia se encontraban en el disco, archivos que ya no se utilizan por lo cual se eliminaron,
+para tener mas espacio en el disco.
+\item Además, el programa permitio ver que existen bastantes archivos temporales, lo que contribuye a su eliminación, liberando espacio en el disco.
+\end{itemize}
+\end{enumerate}
+\end{document}

@@ -1,0 +1,105 @@
+#+options: H:2
+#+latex_class: beamer
+#+columns: %45ITEM %10BEAMER_env(Env) %10BEAMER_act(Act) %4BEAMER_col(Col) %8BEAMER_opt(Opt)
+#+beamer_theme: Berlin
+#+beamer_color_theme:
+#+beamer_font_theme:
+#+beamer_inner_theme:
+#+beamer_outer_theme:
+#+beamer_header:
+
+#+title: S10-Memoria-Externa-del-Sistema
+#+date: 
+#+author: Alex Pogo, Priscila Morales, Domenica Iza, Damian Ushiña, Emily Dias 
+#+email: lenin.falconi@epn.edu.ec, richard.dawkins@anotheremail.com, lecunn@meta.com
+#+language: es
+#+select_tags: export
+#+exclude_tags: noexport
+#+creator: Emacs 27.1 (Org mode 9.3)
+
+
+
+
+* Estructura del sistema de Memoria Externa
+* Discos Magnéticos
+** Discos Magnéticos 
+Un disco magnético es un plato circular construido con un material no magnético, llamado sustrato,
+cubierto por un material magnetizable. El sustrato es de aluminio o una aleación de
+aluminio.
+
+Recientemente, se han utilizado sustratos de cristal. Estos tienen una serie de ventajas como:
+- Mejora en la uniformidad de la superficie magnética para incrementar la fiabilidad del disco.
+- Reducción significativa de de los defectos en toda la superficie lo que ayuda a reducir los errores
+  de lectura/escritura.
+- Mejor rigidez para reducir la dinámica del disco.
+- Mayor capacidad para resistir golpes y daños. 
+** Mecanismo de Lectura y Escritura Magnética
+- Los discos almacenan datos y después se recuperan del disco a través de una bobina, llamada cabeza;
+  en muchos sistemas, hay dos cabezas, una de lectura y otra de escritura.
+- Durante una operación de lectura o escritura, la cabeza permanece inmóvil mientras
+  el plato rota bajo ella. 
+- **Escritura:** La escritura utiliza una bobina que genera un campo magnético al pasar corriente eléctrica, grabando
+  patrones magnéticos en el disco según la polaridad de la corriente(positiva y negativa).La
+  cabeza de lectura está hecha de un material fácilmente magnetizable.
+** Mecanismo de Lectura y Escritura Magnética
+- **Lectura tradicional:** Esta lectura se basa en el hecho de que un campo magnético en
+  movimiento respecto a una bobina, induce una corriente eléctrica en la bobina. Cuando la superficie del
+  disco pasa bajo la cabeza, en esta se genera una corriente de la misma polaridad que la produjo la grabación
+  magnética. Esta cabeza era igual a la de escritura y se usan en disquetes y discos duros antiguos.
+- **Lectura moderna:** Los discos duros modernos utilizan una cabeza separada con un sensor magnetoresistivo
+  (MR). Este sensor varia su resistencia eléctrica según la magentización del medio. Al circular una corriente, los cambios
+  de resistencia detectan señales de tensión, que permiten leer los datos con mayor rapidez.
+** Figura de una cabeza de escritura y lectura
+  [[file:./figuralectescr.jpg]]
+** Organización y Formato de Datos
+La cabeza de lectura/escritura es un pequeño dispositivo que lee o escribe datos en una zona del disco llamada pista,
+mientras el plato gira. \\
+Las pistas son anillos concéntricos sobre la superficie del disco, separados por bandas vacías para evitar errores por
+desalineamiento o interferencia. Cada pista se divide en sectores(generalmente de 512 bytes), separados entre sí por
+espacios vacíos para evitar errores. \\
+** Métodos de organización de un disco
+- **Velocidad angular constante(CAV):** El disco gira a una velocidad fija. Aunque los bits más
+  cercanos al centro pasan más lentamente, el espacio entre bits se ajusta para compensar. Su ventaja es el fácil
+  direccionamiento (pista + sector), pero desaprovecha espacios en pistas externas.
+- **Grabación en varias zonas:** El disco se divide en zonas concéntricas(usualmente 16), cada una con un número constante
+  de bits por pista. Su ventaja implica que en las zonas externas tienen más sectores, aumentando la capacidad total del disco,
+  a cambio de implicar una circuitería mas compleja, además de una variación en el tiempo de lectura/escritura
+  según la zona.
+** Comparación de los métodos de organización de un disco
+  [[file:./compARQ.jpg]]
+** Formato de grabación
+Cada pista tiene un formato especial con sectores que contienen:
+- Dato de usuario(por ejemplo 512 bytes)
+- Información de control:
+  1. Campo ID: Identificador único del sector. \\
+  2. Byte SINCRO: Patrón que marca el inicio del sector. \\
+  3. Número de pista. \\
+  4. Número de cabeza.
+** Características Físicas (E1, 7, 202)(E1,11,240)
+** Parámetros para Medir Prestaciones del Disco (E1, 7, 204)(E1,11,241)
+- No olvide escribir las ecuaciones en Latex
+- Usar doble $$ hace que la ecuación quede escrita en una sola línea  
+
+$$T_a = T_s+\frac{1}{2r}+\frac{b}{rN}$$
+
+** Ejercicios (E1)
+- Explique algunos ejercicios de la literatura
+* RAID (E2, 7, 208)(E2,11,245)
+** NIVEL RAID 0
+** NIVEL RAID 1
+** NIVEL RAID 2
+** NIVEL RAID 3
+** NIVEL RAID 4
+** NIVEL RAID 5
+** NIVEL RAID 6
+** NIVEL RAID 10 (Consultar aparte ya que no está en los libros)
+
+* Discos de Estado Sólido (E3,11,255) 
+** Discos de Estado Sólido
+- Información disponible en la décima edición de Stallings
+** Organización del SSD (E3,11,256)
+** Problemas Prácticos (E3,11,256)
+* Memoria Óptica (E4,11,258)
+** Disco Compacto 
+** DVD 
+** Discos de Alta Definición

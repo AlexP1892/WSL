@@ -1,0 +1,126 @@
+#+options: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
+#+options: author:t broken-links:nil c:nil creator:nil
+#+options: d:(not "LOGBOOK") date:t e:t email:nil expand-links:t f:t
+#+options: inline:t num:t p:nil pri:nil prop:nil stat:t tags:t
+#+options: tasks:t tex:t timestamp:t title:t toc:t todo:t |:t
+#+title: Plantilla para Toma de Notas en Clase
+#+date: 2025-07-26
+#+author: Alex Pogo
+#+email: alex.pogo@epn.edu.ec
+#+language: Español
+#+select_tags: export
+#+exclude_tags: noexport
+#+creator: Emacs 27.1 (Org mode 9.7.5)
+#+cite_export: biblatex
+
+#+latex_class: article
+#+latex_class_options:
+#+latex_header:
+#+latex_header_extra:
+#+description:
+#+keywords:
+#+subtitle:
+#+latex_footnote_command: \footnote{%s%s}
+#+latex_engraved_theme:
+#+latex_compiler: pdflatex
+
+#+latex_header: \usepackage{fancyhdr}
+#+latex_header: \usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+#+latex_header: \usepackage{longtable}
+#+latex_header: \fancyhead[R]{}
+#+latex_header: \setlength\headheight{43.0pt} 
+
+#+bibliography: bibliography.bib
+#+LATEX_HEADER: \usepackage[T1]{fontenc}
+#+LATEX_HEADER: \usepackage[utf8]{inputenc}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+#+LATEX_HEADER: \usepackage[backend=biber,style=ieee]{biblatex}
+
+
+#+begin_export latex
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+#+end_export
+
+* 2025-07-22 S11-Sistemas ES
+** Preguntas y Términos clave (Cue):
+- E/S :: Puente esencial entre CPU/Memoria y el mundo exterior.
+- Controlador de disco :: Fundamental para el almacenamiento persistente y la gestión del sistema
+  operativo y los datos.
+- Módulo I/O :: Unida compleja que incorpora diferentes componentes para la comunicación entre el procesador y
+  los dispositivos externos.
+- E/S Programada :: Es una técnica en la cual el procesador controla directamente las operaciones de entrada y salida
+  mediante instrucciones específicas.
+- Comandos E/S :: Es una instrucción que permite al procesador iniciar una operación de comunicación con un dispostivo periférico.
+- E/S mediante Interrupción :: Se basa en enviar una orden y continua con otro trabajo, siendo interrumpido por el modulo solo cuando esta listo
+  para la transferencia de datos.  
+** Notas (Notes):
+- **Dispositivos Externos**
+  Clasificación:
+  - Legibles por el ser humano: Vinculado a la interración directa con el usuario. Ejemplo: Teclado, monitor.
+  - Legibles por máquina: Para comunicación con otros equipos. Ejemplos: Discos duros, tarjetas de red.
+  - Comunicación: En el intercambio de datos entre sistemas computacionales. Ejemplo: Modems.
+  Componentes:
+  - El dispositivo mecánico/electrónico, su parte física es la que realiza la función.
+  - El contralador del dispositivo es la lógica electrónica que gestiona el funcionamiento específico del dispositivo.
+- **Módulo de Entrada y Salida**
+  - Este se conecta a dispositivos externos por medio de tres tipos de señales:
+    - Señales de control: ordena acciones.
+    - Señales de datos: bits para representar la información a transferir.
+    - Señales de estado: indican el estado del dispositivo.
+   Funciones:
+    - Control y sincronización
+    - Comunicación con el procesador
+    - Comunicación con el dispositivo
+    - Almacenamiento interno
+    - Detección de errores
+- **Módulo I/O**
+  Estructura:
+ - Interfaz con el sistemas bus: Conecta el módulo I/O con el resto del sistema facilitando la comunicación.
+ - Registros de estado y control: Permiten almacenar información sobre el estado del módulo.
+ - Registro de datos: Funcionan como buffers temporales para los datos.
+ - Lógica de control: Gestiona el funcionamiento interno del módulo de E/S.
+ - Lógica de intefraz: Establece la conexión eléctrica y de señal entre el módulo I/O.
+ - Líneas de control: Transportan señales que indican acciones específicas del módulo.
+ - Líneas de direccion: Permiten identificar que dispositivo externo debe ser atendido por el módulo.
+ - Líneas de datos: Son los canales por los que viajan los datos.
+ - Buffers: Almacenan temporalmente los datos en tránsito.
+- **E/S Programada**
+  Funcionamiento:
+  1. Inicio de la operación de E/S
+  2. Ejecución de la instrucción
+  3. Verificación del estado
+  4. Transferencia de datos
+  Características claves:
+  - Interrogación activa
+  - Dependencia del procesador
+  - Control de dispositivos
+- **Comandos e instrucciones de E/S**Ç
+  Comandos:
+  - Es parte del conjunto de instrucciones de la CPU.
+  - Se ejecuta para leer o escribir datos desde/hacia perifericos.
+  Instrucciones:
+  - Permiten al procesador realizar operaciones de comunicación con dispositivos perifericos de forma
+    explicita y controlada.
+  ** Enlaces de Interés
+- [[https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/][Página web de Cornell University sobre Toma de Notas]]
+- [[https://youtu.be/nX-xshA_0m8?si=20MELdipZ1cjRh2f][YouTube]]
+** Resumen (Summary):
+Emacs ofrece una herramienta que nos permite combinar código y
+literatura así como aprovechar \LaTeX para escribir notación
+matemática. Mediante el uso de combinaciones de teclas se puede
+alternar entre distintas pantallas. Así por ejemplo, se puede dividir
+la pantalla en una región para apuntar las preguntas, otra para las
+notas y una tercera para el resumen. Algo que no incluye la estrategia
+de Cornell es apuntar las tareas. Pero esto lo podemos aprovechar con
+Emacs ~TODO~.
+
+
+* TODO Mis Tareas [50%]
+- [X] Leer este documento
+- [ ] Escribir el resumen  de la exposición 1
+
+#+print_bibliography: 
+ 

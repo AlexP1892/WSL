@@ -1,0 +1,293 @@
+% Created 2025-07-01 Tue 22:40
+% Intended LaTeX compiler: pdflatex
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+\usepackage{longtable}
+\fancyhead[R]{}
+\setlength\headheight{43.0pt}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, ]{babel}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{/home/alex_1805/Tarea/bibliography.bib}
+\author{Alex Pogo}
+\date{2025-07-01}
+\title{Circuitos Digitales}
+\hypersetup{
+ pdfauthor={Alex Pogo},
+ pdftitle={Circuitos Digitales},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.7.5)}, 
+ pdflang={Español}}
+\begin{document}
+
+\maketitle
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+
+
+
+\section{Objetivos de Aprendizaje}
+\label{sec:orgc8d8217}
+\begin{itemize}
+\item Diseñar circuitos combinacionales simples
+\item Ejercitar reducción con mapa de K.
+\item Ejercitar uso de Emacs
+\end{itemize}
+\section{Instrucciones}
+\label{sec:org02b74a7}
+\begin{enumerate}
+\item Completar el desarrollo de los ejercicios propuestos
+\item Subir al aula virtual su archivo .org y el .pdf generado
+\end{enumerate}
+\section{Guía Emacs}
+\label{sec:org0ecc5ad}
+\subsection{Logo EPN}
+\label{sec:org6bc9a8f}
+Si el Logo de la EPN no aparece revise que esté correctamente escrita
+la ubicación de la imagen del logo. Como sugerencia, coloque el logo
+en la misma carpeta en la que esté trabajando con este archivo con lo
+cual puede escribir:
+
+\begin{verbatim}
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+\end{verbatim}
+\subsection{Generar Archivo PDF}
+\label{sec:orgec57b52}
+Si desea observar el resultado recuerde usar \texttt{M-x org-latex-export-to-pdf}
+
+\begin{verbatim}
+[[./logoEPN.jpg]]
+\end{verbatim}
+\subsection{Tablas}
+\label{sec:org2046641}
+La tabla propuesta para la XOR puede llenarla. Las columnas se
+ajustarán automáticamente al contenido luego de presionar Tabulador
+(\texttt{TAB}) o \texttt{C-c C-c}. La Tabla que he colocado para el Mapa K no va a
+obedecer este procedimiento.
+\subsection{\LaTeX}
+\label{sec:org2f3a267}
+En este caso se ha utilizado el entorno \texttt{align} para alinear la
+escritura de ecuaciones entorno del símbolo \texttt{=}. Si se desea observar
+el resultado de las expresiones matemáticas directamente en el archivo
+ORG, sin generar el pdf, localice el cursor en la ecuación y ejecute
+la secuencia de comandos \texttt{C-c C-x C-l}
+
+$$E = mc^2$$
+
+\subsection{Comandos Emacs}
+\label{sec:org46260de}
+Recuerde que en Emacs:- la tecla control está representada por \texttt{C}
+\begin{itemize}
+\item la tecla alt está representada por \texttt{M}
+\item para abrir o crear un archivo \texttt{C-x C-f}
+\item para guardar los cambios \texttt{C-x C-s}
+\end{itemize}
+
+\section{Ejercicios}
+\label{sec:orge376d91}
+
+\subsection{Ejercicio 1}
+\label{sec:orgcfad4a6}
+Dada la siguiente tabla de verdad, simplificar utilizando Mapa de
+Karnaugh y obtener el respectivo circuito combinacional. Simular el
+resultado.
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+A & B & C & F \\
+\hline
+0 & 0 & 0 & 1 \\
+\hline
+0 & 0 & 1 & 1 \\
+\hline
+0 & 1 & 0 & 0 \\
+\hline
+0 & 1 & 1 & 1 \\
+\hline
+1 & 0 & 0 & 0 \\
+\hline
+1 & 0 & 1 & 1 \\
+\hline
+1 & 1 & 0 & 0 \\
+\hline
+1 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+A continuación, se realiza el mapa de Karnaugh:
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+ & BC & BC & BC & BC \\
+\hline
+A & 00 & 01 & 11 & 10 \\
+\hline
+0 & 1 & 1 & 1 & 0 \\
+\hline
+1 & 0 & 1 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+Ahora, se juntan en dos grupos:
+\begin{itemize}
+\item Grupo 1 (A = 0, 1, BC = 01, 11)
+\item Grupo 2 (A = 0, BC = 00, 01)
+\end{itemize}
+Las funciones se representan en SOP:
+\begin{itemize}
+\item La función del grupo 1 es: \(F1 = C\) \\[0pt]
+\item La función del grupo 2 es: \(F2 = \overline{A}\overline{B}\)
+\end{itemize}
+
+Por lo tanto, la funcion es:
+$$F=\overline{A}\overline{B}+C$$
+
+A continuación se muestra una prueba del circuito combinacional, donde A,B,C toman el valor de 1:
+
+\subsubsection{Circuito combinacional}
+\label{sec:org9d7ce9b}
+\begin{center}
+\includegraphics[width=.9\linewidth]{./Ejercicio1Circuito.jpg}
+\end{center}
+
+
+\subsection{Ejercicio 2}
+\label{sec:orgbbe8318}
+Obtener un circuito combinacional que realice la suma binaria. Para
+esto, considere que el sumador se resuelve integrado en cascada
+diferentes etapas que suman los dígitos de los sumandos y el
+acarreo,que inicia en 0. Consulte los Anexos del Libro de Salling. \\[0pt]
+
+\subsubsection{Tabla de verdad}
+\label{sec:orgb8d4016}
+El sumador para este ejercicio recibe tres entradas:
+\begin{itemize}
+\item A( bit del primer sumando), B (bit del segundo sumando) y C(un bit de acarreo de entrada). \\[0pt]
+\end{itemize}
+Y devuelve:
+\begin{itemize}
+\item S (la suma) y X (el bit de acarreo de salida). \\[0pt]
+\end{itemize}
+
+A continuación, se muestra la tabla de verdad del sumador: \\[0pt]
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+A & B & C & S & X \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+\hline
+0 & 0 & 1 & 1 & 0 \\
+\hline
+0 & 1 & 0 & 1 & 0 \\
+\hline
+0 & 1 & 1 & 0 & 1 \\
+\hline
+1 & 0 & 0 & 1 & 0 \\
+\hline
+1 & 0 & 1 & 0 & 1 \\
+\hline
+1 & 1 & 0 & 0 & 1 \\
+\hline
+1 & 1 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+Se utilizan dos etapas de sumadores completos conectados en cascada, como se muestra en el libro
+de Stallings. \\[0pt]
+
+
+\subsubsection{Expresiones booleanas}
+\label{sec:orgbedda25}
+Se realizo el mapa de Karnaugh, donde la salida es la suma (S).
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+ & BC & BC & BC & BC \\
+\hline
+A & 00 & 01 & 11 & 10 \\
+\hline
+0 & 0 & 1 & 0 & 1 \\
+\hline
+1 & 1 & 0 & 1 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+Como se puede ver, no se pueden formar grupos de 1, ya que estos no estan adyacentes. \\[0pt]
+
+Por lo que en el caso de la salida suma(S), se aplica la puerta XOR, ya que esta compuerta dice que una salida sera verdadera
+si una y sola una de las entradas es verdadera, por lo que su función es:
+$$F=\(A \oplus B \oplus C\)$$
+
+Ahora, se muestra el mapa de Karnugh, donde la salida es el bit de acarreo de salida(X). \\[0pt]
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+ & BC & BC & BC & BC \\
+\hline
+A & 00 & 01 & 11 & 10 \\
+\hline
+0 & 0 & 0 & 1 & 0 \\
+\hline
+1 & 0 & 1 & 1 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+En este caso, se pueden agrupar los 1. Se realizaron 3 grupos, en donde la expresion booleana
+estará en min-terminos(donde la salida es 1). 
+\begin{itemize}
+\item Grupo 1: (A = 0,1 , BC = 11)
+\item Grupo 2: (A = 1, BC = 01, 11)
+\item Grupo 3: (A = 1, BC = 11 , 10)
+\end{itemize}
+
+La funciones en SOP(min-terminos) son las siguientes:
+\begin{itemize}
+\item La función del grupo 1 es: \(F1 = BC\)
+\item La función del grupo 2 es: \(F2 = AC\)
+\item La función del grupo 3 es: \(F3 = AB\)
+\end{itemize}
+
+Por lo tanto, la función final es:
+$$F = AB+AC+BC$$
+
+En este caso, esta función solo utiliza compuertas AND y OR. \\[0pt]
+
+Al tener estas dos funciones:
+$$F=\(A \oplus B \oplus C\)$$
+$$F = AB+AC+BC$$
+
+Se procede a implementarlas en un circuito combinacional digital.
+
+\subsubsection{Circuito combinacional}
+\label{sec:orgafb30ff}
+Se muestra el circuito combinatorio:
+  \begin{center}
+\includegraphics[width=.9\linewidth]{./Ejercicio2Circuito.jpg}
+\end{center}
+\end{document}

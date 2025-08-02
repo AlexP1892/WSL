@@ -1,0 +1,159 @@
+% Created 2025-07-08 Tue 21:32
+% Intended LaTeX compiler: pdflatex
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+
+\usepackage{fancyhdr}
+\usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+\usepackage{longtable}
+\fancyhead[R]{}
+\setlength\headheight{43.0pt}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish, ]{babel}
+\usepackage[backend=biber]{biblatex}
+\addbibresource{/home/alex_1805/Tarea/bibliography.bib}
+\author{Alex Pogo}
+\date{2025-07-08}
+\title{Plantilla para Toma de Notas en Clase}
+\hypersetup{
+ pdfauthor={Alex Pogo},
+ pdftitle={Plantilla para Toma de Notas en Clase},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 27.1 (Org mode 9.7.5)}, 
+ pdflang={Español}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+
+
+
+\section{2025-07-08 S9-Sistema de Memoria}
+\label{sec:org53a4b2d}
+\subsection{Preguntas y Términos clave (Cue):}
+\label{sec:org5cf3a16}
+\begin{description}
+\item[{Principio de Localidad}] 
+
+\item[{Localidad temporal}] Si se accede a un dato o instrucción, es probable que se acceda de
+nuevo pronto.
+\item[{Localidad espacial}] Si se accede a una dirección de memoria, es probable que acceda
+a direcciones cercanas.
+\item[{Memoria caché}] Memoria rápida y pequeña.
+\item[{Algoritmo de Sustitución}] Decide que línea de cache expulsar cuando todas estan ocupadas.
+\item[{Tamaño de línea}] Cantidad de bytes transferidos entre caché y memoria en cada fallo.
+\item[{RAM}] Memoria de Acceso Aleatorio(Random-Acess Memory)
+\item[{ROM}] Read-Only Memory
+\end{description}
+\subsection{Notas (Notes):}
+\label{sec:orga0392fb}
+\begin{description}
+\item[{Principio de Localidad}] Fenómeno en el que los programas tienden a acceder repetidamente a un conjunto
+pequeño de instrucciones o datos durante intervalos cortos
+\item Las memorias de computadora se clasifican según: Ubicación, capacidad, unidad de transferencia,
+método de acceso, desempeño
+\item Por ubicacion tenemos dos. Memoria interna : Esta dentro del sistema como los registros, cache, RAM.
+Memoria externa : Dispositivos periféricos de almacenamiento como discos duros.
+\item Por capacidad: Se mide en bytes o palabras.
+\item[{Memoria caché}] Es una memoria construida con semiconductores. Contiene copias de datos
+e instrucciones frecuentes, se encuentra cerca del CPU.
+\item[{Tamaño caché}] Es la cantidad de datos que puede almacenar.
+\item[{Algoritmo de sustitución}] Existe dos formas en su politica de escritura.
+\begin{enumerate}
+\item Write-through: Cada escritura en caché se refleja inmediatamente en memoria principal.
+\item Write-back: Escrituras se realizan primero en caché y son diferidas a memoria principal.
+\end{enumerate}
+\item[{RAM}] Este término se utiliza para memoria volátiles de lectura/escritura rápida. Estas
+memorias no pierden datos sin alimentación eléctrica. Además cada celda tiene una dirección
+única.
+\item[{DRAM RAM}] Es una memoria volátil que almacena bits como cargas eléctricas en condensadores.
+Esta funciona con un transistor, que actúa como interruptor y un condensador, que almacena la
+carga eléctrica.
+\item[{SRAM RAM}] Es una memoria volátil que almacena bits usando biestable, se mantiene los datos
+sin refresco mientras haya alimentación.
+Usa 6 transistores, 4 internos y 2 de acceso.
+\item[{ROM}] Es un tipo de memoria no volátil, es decir, guarda los datos aunque no tenga energía.
+Hay ROMs reescribibles como: EPROM, EEPROM y las memorias flash.
+\item[{Chip de memoria RAM}] Es un circuito integrado que contiene una matriz de celdas para almacenar
+bits.
+\item[{Correción de errores}] Es un conjunto de técnicas que se utilizan en sistemas digitales para
+detectar y corregir errores que ocurren durante la transmisión o almacenamiento de datos.
+\item[{Código de Hamming}] Es un método de detección y correción de errores inventado por Richard Hamming.
+\item[{Tipos de errores}] \begin{enumerate}
+\item Hard Error: Son errores permanentes provocados por daño físico en el hardware.
+\item Soft Error: Son errores temporales y corregibles.
+\end{enumerate}
+\end{description}
+
+\subsection{Enlaces de Interés}
+\label{sec:orgff9d69a}
+\begin{itemize}
+\item \href{https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/}{Página web de Cornell University sobre Toma de Notas}
+\end{itemize}
+\subsection{Resumen (Summary):}
+\label{sec:orga223dcc}
+\begin{enumerate}
+\item Principio de Localidad: Este principio explica el comportamiento de acceso a la memoria
+por parte de los programas. Se divide en dos formas:
+\begin{itemize}
+\item Localidad temporal: Si un dato o instrucción se ha utilizado recientemente, es
+probable que se utilice en poco tiempo de nuevo.
+\item Localidad espacial: Si se accede a una dirección de memoria, es probable que se acceda
+a otras direcciones cercanas.
+\end{itemize}
+\item Clasificación de las Memorias: Las memorias se pueden clasificar en diferentes criterios como:
+\begin{itemize}
+\item Ubicación
+\item Capacidad
+\item Unidad de transferencia
+\item Método de acceso
+\item Desempeño
+\end{itemize}
+\item Memoria caché: La memoria caché es una memoria rápida y de tamaño reducido cerca del procesador.
+Su función es almacenar copias de datos e instrucciones de uso frecuente para mejorar el rendimiento
+del sistema.
+Estas memorias usan el principio de localidad para anticipar datos que serán utilizados. También, tienen
+una capacidad limitada.
+Cuando la caché esta llena, se utiliza el algoritmo de sustitución para decidir que línea será remplazada,
+hay dos políticas de escritura:
+\begin{itemize}
+\item Write-through
+\item Write-back
+\end{itemize}
+\item Memoria RAM: Es volátil y permite tanto la lectura como escritura. Hay varios tipos:
+\begin{itemize}
+\item DRAM
+\item SRAM
+\end{itemize}
+\item Memoria ROM: No es volátil, lo que significa que conserva su contenido inclusive sin
+tener enegía. Existen varios tipos:
+\begin{itemize}
+\item PROM
+\item EPROM
+\item EEPROM
+\item Memory flash
+\end{itemize}
+\item Correción de errores: Pueden existir dos tipos de errores: Hard error y Soft erro.
+El código de Hamming es un método de correción de errores que permite detectar y corregir
+errores simples mediante el uso de bits de paridad.
+\end{enumerate}
+
+\printbibliography
+\end{document}

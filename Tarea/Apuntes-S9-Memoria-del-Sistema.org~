@@ -1,0 +1,133 @@
+#+options: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
+#+options: author:t broken-links:nil c:nil creator:nil
+#+options: d:(not "LOGBOOK") date:t e:t email:nil expand-links:t f:t
+#+options: inline:t num:t p:nil pri:nil prop:nil stat:t tags:t
+#+options: tasks:t tex:t timestamp:t title:t toc:t todo:t |:t
+#+title: Plantilla para Toma de Notas en Clase
+#+date: 2025-07-08
+#+author: Alex Pogo
+#+email: alex.pogo@epn.edu.ec
+#+language: Español
+#+select_tags: export
+#+exclude_tags: noexport
+#+creator: Emacs 27.1 (Org mode 9.7.5)
+#+cite_export: biblatex
+
+#+latex_class: article
+#+latex_class_options:
+#+latex_header:
+#+latex_header_extra:
+#+description:
+#+keywords:
+#+subtitle:
+#+latex_footnote_command: \footnote{%s%s}
+#+latex_engraved_theme:
+#+latex_compiler: pdflatex
+
+#+latex_header: \usepackage{fancyhdr}
+#+latex_header: \usepackage[top=25mm, left=25mm, right=25mm]{geometry}
+#+latex_header: \usepackage{longtable}
+#+latex_header: \fancyhead[R]{}
+#+latex_header: \setlength\headheight{43.0pt} 
+
+#+bibliography: bibliography.bib
+#+LATEX_HEADER: \usepackage[T1]{fontenc}
+#+LATEX_HEADER: \usepackage[utf8]{inputenc}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+#+LATEX_HEADER: \usepackage[backend=biber,style=ieee]{biblatex}
+
+
+#+begin_export latex
+\fancyhead[C]{\includegraphics[scale=0.05]{./logoEPN.jpg}\\
+ESCUELA POLITÉCNICA NACIONAL\\FACULTAD DE INGENIERÍA DE SISTEMAS\\
+ARQUITECTURA DE COMPUTADORES}
+\thispagestyle{fancy}
+#+end_export
+
+
+
+* 2025-07-08 S9-Sistema de Memoria
+** Preguntas y Términos clave (Cue):
+- Principio de Localidad :: 
+- Localidad temporal :: Si se accede a un dato o instrucción, es probable que se acceda de
+  nuevo pronto.
+- Localidad espacial :: Si se accede a una dirección de memoria, es probable que acceda
+  a direcciones cercanas.
+- Memoria caché :: Memoria rápida y pequeña.
+- Algoritmo de Sustitución :: Decide que línea de cache expulsar cuando todas estan ocupadas.
+- Tamaño de línea :: Cantidad de bytes transferidos entre caché y memoria en cada fallo.
+- RAM :: Memoria de Acceso Aleatorio(Random-Acess Memory)
+- ROM :: Read-Only Memory
+** Notas (Notes):
+- Principio de Localidad :: Fenómeno en el que los programas tienden a acceder repetidamente a un conjunto
+ pequeño de instrucciones o datos durante intervalos cortos
+- Las memorias de computadora se clasifican según: Ubicación, capacidad, unidad de transferencia,
+  método de acceso, desempeño
+- Por ubicacion tenemos dos. Memoria interna : Esta dentro del sistema como los registros, cache, RAM.
+   Memoria externa : Dispositivos periféricos de almacenamiento como discos duros.
+- Por capacidad: Se mide en bytes o palabras.
+- Memoria caché :: Es una memoria construida con semiconductores. Contiene copias de datos
+  e instrucciones frecuentes, se encuentra cerca del CPU.
+- Tamaño caché :: Es la cantidad de datos que puede almacenar.
+- Algoritmo de sustitución :: Existe dos formas en su politica de escritura.
+  1. Write-through: Cada escritura en caché se refleja inmediatamente en memoria principal.
+  2. Write-back: Escrituras se realizan primero en caché y son diferidas a memoria principal.
+- RAM :: Este término se utiliza para memoria volátiles de lectura/escritura rápida. Estas
+  memorias no pierden datos sin alimentación eléctrica. Además cada celda tiene una dirección
+  única.
+- DRAM RAM :: Es una memoria volátil que almacena bits como cargas eléctricas en condensadores.
+  Esta funciona con un transistor, que actúa como interruptor y un condensador, que almacena la
+  carga eléctrica.
+- SRAM RAM :: Es una memoria volátil que almacena bits usando biestable, se mantiene los datos
+  sin refresco mientras haya alimentación.
+  Usa 6 transistores, 4 internos y 2 de acceso.
+- ROM :: Es un tipo de memoria no volátil, es decir, guarda los datos aunque no tenga energía.
+  Hay ROMs reescribibles como: EPROM, EEPROM y las memorias flash.
+- Chip de memoria RAM :: Es un circuito integrado que contiene una matriz de celdas para almacenar
+  bits.
+- Correción de errores :: Es un conjunto de técnicas que se utilizan en sistemas digitales para
+  detectar y corregir errores que ocurren durante la transmisión o almacenamiento de datos.
+- Código de Hamming :: Es un método de detección y correción de errores inventado por Richard Hamming.
+- Tipos de errores ::
+  1. Hard Error: Son errores permanentes provocados por daño físico en el hardware.
+  2. Soft Error: Son errores temporales y corregibles.
+ 
+** Enlaces de Interés
+- [[https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/][Página web de Cornell University sobre Toma de Notas]]
+** Resumen (Summary):
+1. Principio de Localidad: Este principio explica el comportamiento de acceso a la memoria
+   por parte de los programas. Se divide en dos formas:
+   - Localidad temporal: Si un dato o instrucción se ha utilizado recientemente, es
+     probable que se utilice en poco tiempo de nuevo.
+   - Localidad espacial: Si se accede a una dirección de memoria, es probable que se acceda
+     a otras direcciones cercanas.
+2. Clasificación de las Memorias: Las memorias se pueden clasificar en diferentes criterios como:
+   - Ubicación
+   - Capacidad
+   - Unidad de transferencia
+   - Método de acceso
+   - Desempeño
+3. Memoria caché: La memoria caché es una memoria rápida y de tamaño reducido cerca del procesador.
+   Su función es almacenar copias de datos e instrucciones de uso frecuente para mejorar el rendimiento
+   del sistema.
+   Estas memorias usan el principio de localidad para anticipar datos que serán utilizados. También, tienen
+   una capacidad limitada.
+   Cuando la caché esta llena, se utiliza el algoritmo de sustitución para decidir que línea será remplazada,
+   hay dos políticas de escritura:
+    - Write-through
+    - Write-back
+4. Memoria RAM: Es volátil y permite tanto la lectura como escritura. Hay varios tipos:
+    - DRAM
+    - SRAM
+5. Memoria ROM: No es volátil, lo que significa que conserva su contenido inclusive sin
+   tener enegía. Existen varios tipos:
+    - PROM
+    - EPROM
+    - EEPROM
+    - Memory flash
+6. Correción de errores: Pueden existir dos tipos de errores: Hard error y Soft erro.
+   El código de Hamming es un método de correción de errores que permite detectar y corregir
+   errores simples mediante el uso de bits de paridad.
+   
+#+print_bibliography: 
+ 
